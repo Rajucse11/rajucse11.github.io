@@ -2,131 +2,355 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Root 39 Official Apps — Download Android APK</title>
-    <meta name="description" content="Download official Root 39 Android apps for Customers, Delivery Partners, and Vendors. Fast, secure, and verified APKs.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Root 39 Store — Official Android Apps</title>
+    <meta name="description" content="Download official Root 39 Android apps (Customer, Delivery, Vendor) with live download counts. Verified & secure APKs by Raju Kumar.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #F8FAFC;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FFFFFF;
+            color: #202124;
+            -webkit-tap-highlight-color: transparent;
         }
+        h1, h2, h3, .font-brand {
+            font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+        }
+        .play-green { background-color: #01875F; }
+        .play-green:hover { background-color: #017350; }
+        .play-green-text { color: #01875F; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen text-zinc-900">
-    <div class="max-w-lg mx-auto px-5 py-8 space-y-6">
+<body class="min-h-screen bg-white md:bg-zinc-100 flex justify-center">
+    <div class="w-full max-w-md bg-white min-h-screen md:shadow-xl flex flex-col">
 
-        <!-- Header -->
-        <header class="text-center space-y-2">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-zinc-950 text-emerald-400 flex items-center justify-center shadow-lg">
-                <i data-lucide="smartphone" class="w-7 h-7"></i>
+        <!-- Play Store Top App Bar -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 px-4 py-3">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 p-1 flex items-center justify-center overflow-hidden">
+                        <img src="logo-official.png" alt="Root 39" class="w-full h-full object-cover rounded-lg"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <i data-lucide="play" class="hidden w-5 h-5 play-green-text fill-current"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-[16px] font-extrabold text-zinc-900 leading-tight">Root 39 Store</h1>
+                        <p class="text-[11px] font-medium text-zinc-500">Official Android Apps</p>
+                    </div>
+                </div>
+
+                <!-- Live Total Downloads Pill -->
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80">
+                    <i data-lucide="download-cloud" class="w-3.5 h-3.5 play-green-text"></i>
+                    <span id="total-downloads" class="text-xs font-extrabold play-green-text tabular-nums">--</span>
+                    <span class="text-[10px] font-semibold text-emerald-800">Total</span>
+                </div>
             </div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold uppercase tracking-wider">
-                Official App Store
-            </span>
-            <h1 class="text-2xl font-extrabold text-zinc-950 tracking-tight">Root 39 Android Apps</h1>
-            <p class="text-xs text-zinc-500 max-w-xs mx-auto leading-relaxed">
-                Verified aur secure official APKs direct download karein. Built by Raju Kumar.
-            </p>
+
+            <!-- Play Store Category Filter Chips -->
+            <div class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" onclick="filterApps('all', this)"
+                    class="filter-chip px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#E6F4EA] text-[#01875F] border border-[#01875F]/20 shrink-0 transition">
+                    All Apps (3)
+                </button>
+                <button type="button" onclick="filterApps('shopping', this)"
+                    class="filter-chip px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-zinc-600 border border-zinc-300 shrink-0 transition">
+                    Shopping
+                </button>
+                <button type="button" onclick="filterApps('delivery', this)"
+                    class="filter-chip px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-zinc-600 border border-zinc-300 shrink-0 transition">
+                    Delivery Partner
+                </button>
+                <button type="button" onclick="filterApps('business', this)"
+                    class="filter-chip px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-zinc-600 border border-zinc-300 shrink-0 transition">
+                    Vendor / Shop
+                </button>
+            </div>
         </header>
 
-        <!-- Apps List -->
-        <main class="space-y-4">
+        <!-- Play Store Apps Feed -->
+        <main class="flex-1 px-4 py-4 space-y-5">
 
-            <!-- 1. Root 39 Official (Customer) -->
-            <div class="bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm space-y-4">
+            <!-- ==================== APP 1: ROOT 39 OFFICIAL (CUSTOMER) ==================== -->
+            <article class="app-card border border-zinc-200/90 rounded-2xl p-4 space-y-4 bg-white shadow-sm" data-category="shopping">
+                <!-- App Top Row -->
                 <div class="flex items-start gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/20">
-                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <div class="w-[68px] h-[68px] rounded-[18px] border border-zinc-200/80 shadow-sm overflow-hidden bg-zinc-50 shrink-0 flex items-center justify-center">
+                        <img src="logo-official.png" alt="Root 39 Official" class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <i data-lucide="shopping-bag" class="hidden w-8 h-8 play-green-text"></i>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-base font-extrabold text-zinc-950">Root 39 Official</h2>
-                            <span class="text-[11px] font-bold text-zinc-400">v1.0 • 6.63 MB</span>
+                        <h2 class="text-[17px] font-bold text-zinc-900 leading-snug truncate">Root 39 Official</h2>
+                        <p class="text-xs font-medium play-green-text mt-0.5">Root 39 • Raju Kumar</p>
+                        <div class="flex items-center gap-1.5 mt-1 text-[11px] text-zinc-500">
+                            <span>Shopping</span>
+                            <span>•</span>
+                            <span class="inline-flex items-center gap-0.5 text-emerald-700 font-medium">
+                                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified
+                            </span>
                         </div>
-                        <p class="text-xs text-zinc-500 mt-1 leading-relaxed">
-                            Customers ke liye fast local shopping, live order tracking aur instant checkout.
-                        </p>
                     </div>
                 </div>
+
+                <!-- Play Store 3-Column Stats Strip -->
+                <div class="grid grid-cols-3 divide-x divide-zinc-200 py-1 text-center">
+                    <div>
+                        <p id="dl-official" class="text-sm font-bold text-zinc-900 tabular-nums">--</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Downloads</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-zinc-900 tabular-nums">6.6 MB</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Size</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-zinc-900">v1.0</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Latest APK</p>
+                    </div>
+                </div>
+
+                <!-- Full-Width Play Store Install Button -->
                 <a href="https://github.com/Rajucse11/rajucse11.github.io/releases/download/root39-v1.0/Root39.official.apk"
-                    class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] transition text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20">
+                    onclick="startDownload(this, 'dl-official')"
+                    class="w-full py-2.5 rounded-full play-green text-white text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-sm">
                     <i data-lucide="download" class="w-4 h-4"></i>
-                    <span>Download Customer APK</span>
+                    <span>Install (Download APK)</span>
                 </a>
-            </div>
 
-            <!-- 2. Root 39 Delivery Partner -->
-            <div class="bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm space-y-4">
+                <!-- About This App -->
+                <div class="pt-1 border-t border-zinc-100">
+                    <p class="text-xs text-zinc-600 leading-relaxed">
+                        Customers ke liye fast local shopping, live order tracking, wallet aur instant checkout.
+                    </p>
+                </div>
+            </article>
+
+            <!-- ==================== APP 2: ROOT 39 DELIVERY ==================== -->
+            <article class="app-card border border-zinc-200/90 rounded-2xl p-4 space-y-4 bg-white shadow-sm" data-category="delivery">
                 <div class="flex items-start gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-950 text-emerald-400 flex items-center justify-center shrink-0 shadow-md">
-                        <i data-lucide="bike" class="w-6 h-6"></i>
+                    <div class="w-[68px] h-[68px] rounded-[18px] border border-zinc-200/80 shadow-sm overflow-hidden bg-zinc-950 shrink-0 flex items-center justify-center">
+                        <img src="logo-delivery.png" alt="Root 39 Delivery" class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <i data-lucide="bike" class="hidden w-8 h-8 text-emerald-400"></i>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-base font-extrabold text-zinc-950">Root 39 Delivery</h2>
-                            <span class="text-[11px] font-bold text-zinc-400">v1.0 • 6.53 MB</span>
+                        <h2 class="text-[17px] font-bold text-zinc-900 leading-snug truncate">Root 39 Delivery</h2>
+                        <p class="text-xs font-medium play-green-text mt-0.5">Root 39 • Partner Fleet</p>
+                        <div class="flex items-center gap-1.5 mt-1 text-[11px] text-zinc-500">
+                            <span>Delivery Partner</span>
+                            <span>•</span>
+                            <span class="inline-flex items-center gap-0.5 text-emerald-700 font-medium">
+                                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified
+                            </span>
                         </div>
-                        <p class="text-xs text-zinc-500 mt-1 leading-relaxed">
-                            Delivery Partners ke liye live pickup alerts, 6-digit PIN verification aur daily payouts.
-                        </p>
                     </div>
                 </div>
+
+                <div class="grid grid-cols-3 divide-x divide-zinc-200 py-1 text-center">
+                    <div>
+                        <p id="dl-delivery" class="text-sm font-bold text-zinc-900 tabular-nums">--</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Downloads</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-zinc-900 tabular-nums">6.5 MB</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Size</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-zinc-900">v1.0</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Latest APK</p>
+                    </div>
+                </div>
+
                 <a href="https://github.com/Rajucse11/rajucse11.github.io/releases/download/root39-v1.0/Root39.delivery.new.apk"
-                    class="w-full py-3.5 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.98] transition text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md">
-                    <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
-                    <span>Download Delivery APK</span>
+                    onclick="startDownload(this, 'dl-delivery')"
+                    class="w-full py-2.5 rounded-full play-green text-white text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-sm">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Install (Download APK)</span>
                 </a>
-            </div>
 
-            <!-- 3. Root 39 Vendor -->
-            <div class="bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm space-y-4">
+                <div class="pt-1 border-t border-zinc-100">
+                    <p class="text-xs text-zinc-600 leading-relaxed">
+                        Delivery partners ke liye live pickup alerts, 6-digit PIN verification, PDF receipt aur daily payouts.
+                    </p>
+                </div>
+            </article>
+
+            <!-- ==================== APP 3: ROOT 39 VENDOR ==================== -->
+            <article class="app-card border border-zinc-200/90 rounded-2xl p-4 space-y-4 bg-white shadow-sm" data-category="business">
                 <div class="flex items-start gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/20">
-                        <i data-lucide="store" class="w-6 h-6"></i>
+                    <div class="w-[68px] h-[68px] rounded-[18px] border border-zinc-200/80 shadow-sm overflow-hidden bg-amber-50 shrink-0 flex items-center justify-center">
+                        <img src="logo-vendor.png" alt="Root 39 Vendor" class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <i data-lucide="store" class="hidden w-8 h-8 text-amber-600"></i>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-base font-extrabold text-zinc-950">Root 39 Vendor</h2>
-                            <span class="text-[11px] font-bold text-zinc-400">v1.0 • 6.65 MB</span>
+                        <h2 class="text-[17px] font-bold text-zinc-900 leading-snug truncate">Root 39 Vendor</h2>
+                        <p class="text-xs font-medium play-green-text mt-0.5">Root 39 • Seller Hub</p>
+                        <div class="flex items-center gap-1.5 mt-1 text-[11px] text-zinc-500">
+                            <span>Business</span>
+                            <span>•</span>
+                            <span class="inline-flex items-center gap-0.5 text-emerald-700 font-medium">
+                                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified
+                            </span>
                         </div>
-                        <p class="text-xs text-zinc-500 mt-1 leading-relaxed">
-                            Shop owners ke liye product management, instant order notifications aur sales dashboard.
-                        </p>
                     </div>
                 </div>
+
+                <div class="grid grid-cols-3 divide-x divide-zinc-200 py-1 text-center">
+                    <div>
+                        <p id="dl-vendor" class="text-sm font-bold text-zinc-900 tabular-nums">--</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Downloads</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-zinc-900 tabular-nums">6.6 MB</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Size</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-zinc-900">v1.0</p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Latest APK</p>
+                    </div>
+                </div>
+
                 <a href="https://github.com/Rajucse11/rajucse11.github.io/releases/download/root39-v1.0/Root39.vender.new.apk"
-                    class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-md shadow-amber-500/20">
+                    onclick="startDownload(this, 'dl-vendor')"
+                    class="w-full py-2.5 rounded-full play-green text-white text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-sm">
                     <i data-lucide="download" class="w-4 h-4"></i>
-                    <span>Download Vendor APK</span>
+                    <span>Install (Download APK)</span>
                 </a>
+
+                <div class="pt-1 border-t border-zinc-100">
+                    <p class="text-xs text-zinc-600 leading-relaxed">
+                        Shop owners ke liye product listing, instant order notifications, stock aur sales dashboard.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Data Safety / Verified APK Card (Play Store Style) -->
+            <div class="border border-zinc-200/90 rounded-2xl p-4 bg-zinc-50/70 space-y-2">
+                <div class="flex items-center gap-2 text-zinc-900">
+                    <i data-lucide="shield-check" class="w-5 h-5 play-green-text"></i>
+                    <h3 class="text-sm font-bold">Data safety &amp; Verified APKs</h3>
+                </div>
+                <p class="text-xs text-zinc-600 leading-relaxed">
+                    Sabhi APKs officially signed aur GitHub Releases se direct serve hote hain. Install karte waqt agar phone <strong>"Install unknown apps"</strong> pooche toh <strong>Allow</strong> kar dein.
+                </p>
             </div>
 
         </main>
 
-        <!-- Install Help -->
-        <div class="bg-zinc-100/80 border border-zinc-200/80 rounded-2xl p-4 text-xs text-zinc-600 space-y-1">
-            <p class="font-extrabold text-zinc-900 flex items-center gap-1.5">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-                Safe & Verified APK
-            </p>
-            <p class="text-[11px] leading-relaxed">
-                Download hone ke baad APK par tap karein. Agar phone <strong>"Install unknown apps"</strong> pooche toh Allow kar dein.
-            </p>
-        </div>
-
         <!-- Footer -->
-        <footer class="text-center pt-2 space-y-2">
-            <a href="https://rajucse11.github.io" class="inline-flex items-center gap-1 text-xs font-bold text-zinc-700 hover:text-zinc-950">
-                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                Back to rajucse11.github.io
+        <footer class="px-4 py-5 border-t border-zinc-200/80 text-center space-y-2.5">
+            <a href="https://rajucse11.github.io"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-bold text-zinc-800 transition">
+                <i data-lucide="globe" class="w-3.5 h-3.5 play-green-text"></i>
+                <span>rajucse11.github.io</span>
             </a>
-            <p class="text-[11px] text-zinc-400">© 2026 Root 39 • Hosted on rajucse11.github.io</p>
+            <p class="text-[11px] text-zinc-400">
+                © 2026 Root 39 Official Store • Live stats powered by GitHub
+            </p>
         </footer>
-
     </div>
-    <script>lucide.createIcons();</script>
+
+    <script>
+        lucide.createIcons();
+
+        const RELEASE_API = 'https://api.github.com/repos/Rajucse11/rajucse11.github.io/releases/tags/root39-v1.0';
+        const CACHE_KEY = 'r39_store_downloads_v1';
+        const CACHE_TTL = 5 * 60 * 1000; // 5 minutes cache to prevent GitHub API rate-limit
+
+        function formatCount(num) {
+            if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K+';
+            return String(num);
+        }
+
+        function renderCounts(counts) {
+            const off = counts['Root39.official.apk'] || 0;
+            const del = counts['Root39.delivery.new.apk'] || 0;
+            const ven = counts['Root39.vender.new.apk'] || 0;
+            const total = off + del + ven;
+
+            document.getElementById('dl-official').textContent = formatCount(off);
+            document.getElementById('dl-delivery').textContent = formatCount(del);
+            document.getElementById('dl-vendor').textContent = formatCount(ven);
+            document.getElementById('total-downloads').textContent = formatCount(total);
+        }
+
+        async function loadLiveDownloadCounts() {
+            try {
+                const cached = localStorage.getItem(CACHE_KEY);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (Date.now() - parsed.ts < CACHE_TTL) {
+                        renderCounts(parsed.counts);
+                        return;
+                    }
+                }
+
+                const res = await fetch(RELEASE_API, {
+                    headers: { 'Accept': 'application/vnd.github+json' }
+                });
+                if (!res.ok) throw new Error('API Error');
+                const data = await res.json();
+
+                const counts = {};
+                if (Array.isArray(data.assets)) {
+                    data.assets.forEach(asset => {
+                        counts[asset.name] = asset.download_count || 0;
+                    });
+                }
+
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), counts }));
+                renderCounts(counts);
+            } catch (err) {
+                // Fallback if offline or rate-limited
+                ['dl-official', 'dl-delivery', 'dl-vendor', 'total-downloads'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && el.textContent === '--') el.textContent = '0';
+                });
+            }
+        }
+
+        // Smooth Install button feedback + instant visual increment
+        function startDownload(btn, counterId) {
+            const label = btn.querySelector('span');
+            if (label) {
+                const orig = label.textContent;
+                label.textContent = 'Downloading APK...';
+                setTimeout(() => { label.textContent = orig; }, 3000);
+            }
+            const counterEl = document.getElementById(counterId);
+            const totalEl = document.getElementById('total-downloads');
+            if (counterEl && /^\d+$/.test(counterEl.textContent)) {
+                counterEl.textContent = String(parseInt(counterEl.textContent, 10) + 1);
+            }
+            if (totalEl && /^\d+$/.test(totalEl.textContent)) {
+                totalEl.textContent = String(parseInt(totalEl.textContent, 10) + 1);
+            }
+            localStorage.removeItem(CACHE_KEY);
+        }
+
+        // Category Filter Chips
+        function filterApps(category, clickedBtn) {
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.className = 'filter-chip px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-zinc-600 border border-zinc-300 shrink-0 transition';
+            });
+            clickedBtn.className = 'filter-chip px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#E6F4EA] text-[#01875F] border border-[#01875F]/20 shrink-0 transition';
+
+            document.querySelectorAll('.app-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        loadLiveDownloadCounts();
+    </script>
 </body>
 </html>
